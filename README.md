@@ -2,15 +2,15 @@
 
 Aplikasaun web **Inventory** (jestaun stok) ne'ebé dezenvolve ho **Django**, ho funsionalidade prinsipal **filtra** no buka item inventory tuir kategoria, status stok, no seluk tan.
 
-> ⚠️ Naran "Flitering" mak nu'udar naran projetu. Bele troka ba "Filtering App" se presiza.
+> Naran "Flitering" mak nu'udar naran projetu. Bele troka ba "Filtering App" se presiza.
 
 ---
 
-## 📌 Deskrisaun
+## Deskrisaun
 
 FLITERING APP ajuda utilizadór atu kontrola no jere item iha inventory: rejistu item foun, atualiza kuantidade stok, no filtra item ho lais tuir kondisaun ne'ebé presiza (ezemplu: item ne'ebé stok badak ka remata).
 
-## ✨ Funsionalidade
+## Funsionalidade
 
 - Hatama, edita, no hamoos item inventory (CRUD)
 - Filtra item tuir **kategoria**, **status stok**, no **data**
@@ -20,7 +20,7 @@ FLITERING APP ajuda utilizadór atu kontrola no jere item iha inventory: rejistu
 - Esporta lista ba CSV *(opsionál)*
 - Painel admin Django atu jere dadus
 
-## 🏷️ Status Stok
+## Status Stok
 
 | Kondisaun | Status |
 |-----------|--------|
@@ -30,7 +30,7 @@ FLITERING APP ajuda utilizadór atu kontrola no jere item iha inventory: rejistu
 
 > Troka tabela ne'e tuir regra loloos ne'ebé aplikasaun uza.
 
-## 🛠️ Teknolojia
+## Teknolojia
 
 | Parte | Ferramenta |
 |-------|-----------|
@@ -39,7 +39,7 @@ FLITERING APP ajuda utilizadór atu kontrola no jere item iha inventory: rejistu
 | Frontend | HTML, CSS, Bootstrap |
 | Seluk | django-filter *(opsionál, ba filtru)* |
 
-## 📁 Estrutura Projetu
+## Estrutura Projetu
 
 ```
 flitering-app/
@@ -56,7 +56,7 @@ flitering-app/
 └── static/               # CSS, JS, imajen
 ```
 
-## 🚀 Instalasaun
+## Instalasaun
 
 ### 1. Klone repozitóriu
 
@@ -111,7 +111,7 @@ Loke browser no bá ba: **http://127.0.0.1:8000/**
 3. Uza formuláriu filtru iha pájina lista item atu hili kategoria ka status stok.
 4. Rejistu stok tama/sai atu atualiza kuantidade.
 
-## 🗄️ Modelu Database (sugestaun)
+## Modelu Database (sugestaun)
 
 **Category**
 
@@ -142,19 +142,19 @@ Loke browser no bá ba: **http://127.0.0.1:8000/**
 | kuantidade | Integer | Kuantidade movimentu |
 | data | DateTime | Data movimentu |
 
-## 🔮 Dezenvolvimentu Futuru
+## Dezenvolvimentu Futuru
 
 - Autentikasaun utilizadór ho nivel asesu
 - Dashboard ho gráfiku estatístika
 - Esporta ba Excel/PDF
 - Skan barcode/QR code
 
-## 👤 Autór
+## Autór
 
 **Rivaldo**
 Estudante Engenharia Informatika, Universidade Nacional Timor Lorosa'e (UNTL)
 Timor-Leste
 
-## 📄 Lisensa
+## Lisensa
 
 Projetu ida-ne'e uza lisensa **MIT**. *(Troka se presiza.)*
