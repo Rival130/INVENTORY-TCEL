@@ -7,6 +7,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('dashboard/', home.views.index, name='index'),
     path('', home.views.login, name='login'),
+    path('logout/', home.views.logout_view, name='logout'),
+    path('auth/session-status/', home.views.session_status, name='session_status'),
     path('products/', include('modules.products.urls')),
     path('categories/', include('modules.categories.urls')),  # Adiciona as URLs de categorias
     path('warehouses/', include('modules.warehouse.urls')),  # Adiciona as URLs de armazéns

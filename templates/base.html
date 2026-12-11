@@ -392,7 +392,13 @@
                 </a>
               </li>
               <li class="nav-item">
-                <a href="{% url 'login' %}" class="nav-link">
+                <a
+                  href="#"
+                  role="button"
+                  class="nav-link"
+                  data-bs-toggle="modal"
+                  data-bs-target="#logoutConfirmModal"
+                >
                   <i class="nav-icon bi bi-box-arrow-right"></i>
                   <p>Log Out</p>
                 </a>
@@ -468,9 +474,89 @@
     <!--end::App Wrapper-->
     <!--begin::Script-->
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    {% comment %} scripts confirm to logout {% endcomment %}
-    
-    {% comment %} end scripts confirm to logout {% endcomment %}
+    <!-- Logout Confirmation Modal -->
+    <div
+      class="modal fade"
+      id="logoutConfirmModal"
+      tabindex="-1"
+      aria-labelledby="logoutConfirmModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutConfirmModalLabel">
+              Confirm Log Out
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to log out?
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <form method="post" action="{% url 'logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger">Log Out</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const loginUrl = "{% url 'login' %}";
+        const sessionStatusUrl = "{% url 'session_status' %}";
+
+        function verifySession(restoreVisibility) {
+          fetch(sessionStatusUrl, {
+            method: "GET",
+            cache: "no-store",
+            credentials: "same-origin",
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+          })
+            .then((res) => {
+              if (!res.ok) throw new Error("Session check failed");
+              return res.json();
+            })
+            .then((data) => {
+              if (!data.authenticated) {
+                window.location.replace(loginUrl);
+              } else if (restoreVisibility) {
+                document.documentElement.style.visibility = "";
+              }
+            })
+            .catch(() => {
+              window.location.reload();
+            });
+        }
+
+        window.addEventListener("pageshow", function (event) {
+          if (event.persisted) {
+            document.documentElement.style.visibility = "hidden";
+            verifySession(true);
+          }
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") {
+            verifySession(false);
+          }
+        });
+      })();
+    </script>
 
     <script
       src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.16.0/browser/overlayscrollbars.browser.es6.min.js"
